@@ -50,14 +50,12 @@ typedef enum {
     CPLAT_PLATFORM_X11,
 } CplatContextPlatform;
 
-typedef struct {
-    union {
-        struct {
-            const char *display_name;
-        } x11;
+typedef union {
+    struct {
+        const char *display_name;
+    } x11;
 
-        uint8_t _pad[256];
-    };
+    uint8_t _pad[256];
 } CplatContextOptions;
 
 typedef struct {

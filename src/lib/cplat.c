@@ -6,7 +6,7 @@
 #include "cplat.h"
 #include "cplat_private.h"
 
-static CplatError global_error = {};
+static CplatError global_error = { 0 };
 
 CPLATDEF void _cplat_set_error(CplatContext *_Nullable context, CplatError err) {
     if (!context) {

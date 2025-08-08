@@ -27,7 +27,7 @@ static bool init_x11(CplatContext *context, const CplatContextOptions *opt) {
 }
 
 CPLATDEF CplatContext *_cplat_context_create_x11(const CplatContextOptions *_Nullable opt) {
-    CplatContextOptions default_opt = {};
+    CplatContextOptions default_opt = { 0 };
 
     if (!opt) {
         opt = &default_opt;
@@ -49,7 +49,7 @@ CPLATDEF CplatContext *_cplat_context_create_x11(const CplatContextOptions *_Nul
     memset(mem, 0, alloc_size);
 
     CplatContext *context = mem;
-    context->generic_data = mem + context_padded_size;
+    context->generic_data = (unsigned char *)mem + context_padded_size;
 
     if (!init_x11(context, opt)) {
         free(mem);

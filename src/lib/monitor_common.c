@@ -19,7 +19,7 @@ CPLATDEF CplatMonitor cplat_monitor_get_nth(const CplatContext *ctx, size_t n) {
 
 CPLATDEF CplatVector2u cplat_monitor_size(const CplatContext *ctx, CplatMonitor monitor) {
     CPLAT_BACKEND_PICKER(ctx, _cplat_monitor_size, ctx, monitor);
-    return (CplatVector2u) {};
+    return (CplatVector2u) { 0 };
 }
 
 CPLATDEF unsigned int cplat_monitor_refresh_rate(const CplatContext *ctx, CplatMonitor monitor) {

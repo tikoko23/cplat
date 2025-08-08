@@ -37,7 +37,7 @@ CPLATDEF CplatWindow *_cplat_window_create_x11(CplatContext *ctx, const CplatWin
     void *mem = malloc(alloc_size);
 
     CplatWindow *cw = mem;
-    _CplatWindow_X11 *xw = mem + padded_base_window;
+    _CplatWindow_X11 *xw = (void *)((unsigned char *)mem + padded_base_window);
 
     *cw = (CplatWindow) {
         .title = tstrNewFromView(opt->title),

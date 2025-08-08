@@ -10,7 +10,7 @@ CPLATDEF CplatWindow *cplat_window_create(CplatContext *context, const CplatWind
 CPLATDEF void cplat_window_destroy(CplatWindow *window) {
     tstrFree(&window->title);
 
-    CPLAT_BACKEND_PICKER(window->context, _cplat_window_destroy, window); 
+    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_destroy, window); 
 }
 
 CPLATDEF CplatContext *cplat_window_get_context(const CplatWindow *window) {
