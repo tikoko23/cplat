@@ -50,8 +50,8 @@ struct CplatContext {
 struct CplatWindow {
     TString title;
     CplatMonitor monitor;
-    CplatVector2 position;
-    CplatVector2 size;
+    CplatVector2i position;
+    CplatVector2u size;
     CplatWindow *parent;
     CplatContext *context;
     void *generic_data;

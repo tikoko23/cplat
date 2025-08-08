@@ -25,11 +25,11 @@ CPLATDEF TStringView cplat_window_get_title(const CplatWindow *window) {
     return tsvNewFromStr(&window->title);
 }
 
-CPLATDEF CplatVector2 cplat_window_get_position(const CplatWindow *window) {
+CPLATDEF CplatVector2i cplat_window_get_position(const CplatWindow *window) {
     return window->position;
 }
 
-CPLATDEF CplatVector2 cplat_window_get_size(const CplatWindow *window) {
+CPLATDEF CplatVector2u cplat_window_get_size(const CplatWindow *window) {
     return window->size;
 }
 
@@ -41,11 +41,11 @@ CPLATDEF void cplat_window_set_title(CplatWindow *window, TStringView title) {
     CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_title, window, title);
 }
 
-CPLATDEF void cplat_window_set_position(CplatWindow *window, CplatVector2 position) {
+CPLATDEF void cplat_window_set_position(CplatWindow *window, CplatVector2i position) {
     CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_position, window, position);
 }
 
-CPLATDEF void cplat_window_set_size(CplatWindow *window, CplatVector2 size) {
+CPLATDEF void cplat_window_set_size(CplatWindow *window, CplatVector2u size) {
     CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_size, window, size);
 }
 

@@ -27,7 +27,7 @@ CPLATDEF void          *_cplat_context_get_native_handle_x11(const CplatContext 
 CPLATDEF CplatMonitor   _cplat_monitor_default_x11(const CplatContext *ctx);
 CPLATDEF size_t         _cplat_monitor_count_x11(const CplatContext *ctx);
 CPLATDEF CplatMonitor   _cplat_monitor_get_nth_x11(const CplatContext *ctx, size_t n);
-CPLATDEF CplatVector2   _cplat_monitor_size_x11(const CplatContext *ctx, CplatMonitor monitor);
+CPLATDEF CplatVector2u  _cplat_monitor_size_x11(const CplatContext *ctx, CplatMonitor monitor);
 CPLATDEF unsigned int   _cplat_monitor_refresh_rate_x11(const CplatContext *ctx, CplatMonitor monitor);
 CPLATDEF void          *_cplat_monitor_get_native_handle_x11(const CplatContext *ctx, CplatMonitor monitor);
 
@@ -37,7 +37,7 @@ CPLATDEF void          *_cplat_window_get_native_handle_x11(const CplatWindow *w
 
 CPLATDEF void           _cplat_window_set_monitor_x11(CplatWindow *window, CplatMonitor monitor);
 CPLATDEF void           _cplat_window_set_title_x11(CplatWindow *window, TStringView title);
-CPLATDEF void           _cplat_window_set_position_x11(CplatWindow *window, CplatVector2 position);
-CPLATDEF void           _cplat_window_set_size_x11(CplatWindow *window, CplatVector2 size);
+CPLATDEF void           _cplat_window_set_position_x11(CplatWindow *window, CplatVector2i position);
+CPLATDEF void           _cplat_window_set_size_x11(CplatWindow *window, CplatVector2u size);
 
 #endif

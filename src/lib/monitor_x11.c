@@ -24,7 +24,7 @@ CPLATDEF CplatMonitor _cplat_monitor_get_nth_x11(const CplatContext *ctx, size_t
     return n;
 }
 
-CPLATDEF CplatVector2 _cplat_monitor_size_x11(const CplatContext *ctx, CplatMonitor monitor) {
+CPLATDEF CplatVector2u _cplat_monitor_size_x11(const CplatContext *ctx, CplatMonitor monitor) {
     _CplatContext_X11 *X = ctx->generic_data;
     Window root = RootWindow(X->display, monitor);
 
@@ -33,7 +33,7 @@ CPLATDEF CplatVector2 _cplat_monitor_size_x11(const CplatContext *ctx, CplatMoni
     XRRScreenConfiguration *cfg = XRRGetScreenInfo(X->display, root);
     SizeID id = XRRConfigCurrentConfiguration(cfg, &(Rotation) {});
 
-    CplatVector2 size = {
+    CplatVector2u size = {
         xrrs[id].width,
         xrrs[id].height,
     };

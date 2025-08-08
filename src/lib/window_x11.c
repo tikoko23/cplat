@@ -22,15 +22,15 @@ CPLATDEF CplatWindow *_cplat_window_create_x11(CplatContext *ctx, const CplatWin
                   ? ((_CplatWindow_X11 *)opt->parent->generic_data)->x_window
                   : RootWindowOfScreen(screen);
 
-    CplatVector2 position = opt->flags & CPLAT_WINDOW_AUTO_POSITION
-                          ? (CplatVector2) { 50, 50 }
-                          : opt->position;
+    CplatVector2i position = opt->flags & CPLAT_WINDOW_AUTO_POSITION
+                           ? (CplatVector2i) { 50, 50 }
+                           : opt->position;
 
     Window window = XCreateSimpleWindow(
         X->display,
         parent,
-        (int)position.x, (int)position.y,
-        (int)opt->size.x, (int)opt->size.y,
+        position.x, position.y,
+        opt->size.x, opt->size.y,
         1,
         XBlackPixelOfScreen(screen),
         XWhitePixelOfScreen(screen)
@@ -86,7 +86,7 @@ CPLATDEF void _cplat_window_set_title_x11(CplatWindow *window, TStringView title
     tstrFree(&str);
 }
 
-CPLATDEF void _cplat_window_set_position_x11(CplatWindow *window, CplatVector2 position) {
+CPLATDEF void _cplat_window_set_position_x11(CplatWindow *window, CplatVector2i position) {
     _CplatWindow_X11 *xw = window->generic_data;
     _CplatContext_X11 *X = window->context->generic_data;
 
@@ -94,7 +94,7 @@ CPLATDEF void _cplat_window_set_position_x11(CplatWindow *window, CplatVector2 p
     XFlush(X->display);
 }
 
-CPLATDEF void _cplat_window_set_size_x11(CplatWindow *window, CplatVector2 size) {
+CPLATDEF void _cplat_window_set_size_x11(CplatWindow *window, CplatVector2u size) {
     _CplatWindow_X11 *xw = window->generic_data;
     _CplatContext_X11 *X = window->context->generic_data;
 
