@@ -1,6 +1,8 @@
 #ifndef __CPLAT_PRIVATE_H
 #define __CPLAT_PRIVATE_H
 
+#include <stdint.h>
+
 #include "cplat.h"
 
 #define CPLAT_STRUCT_ALGINMENT 8
@@ -60,6 +62,7 @@ struct CplatWindow {
 CPLATDEF void _cplat_set_error(CplatContext *_Nullable context, CplatError err);
 CPLATDEF void _cplat_fmt_error(CplatContext *_Nullable context, CplatStatus status, int code, const char *fmt, ...);
 CPLATDEF void _cplat_set_error_str(CplatContext *_Nullable context, CplatStatus status, int code, const char *text);
+CPLATDEF uint64_t _cplat_align(uint64_t n, uint64_t k);
 
 #ifndef __CPLAT_PRIVATE_X11_H
 #  include "cplat_private_x11.h"

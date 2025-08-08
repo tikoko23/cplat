@@ -58,10 +58,6 @@ typedef struct {
 
         uint8_t _pad[256];
     };
-
-    struct {
-        size_t max_window_count;
-    } shared;
 } CplatContextOptions;
 
 typedef struct {

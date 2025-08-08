@@ -6,18 +6,12 @@
 #include "cplat_private.h"
 
 typedef struct {
-    CplatWindow cplat;
-
     Window x_window;
     Screen *x_screen;
 } _CplatWindow_X11;
 
 typedef struct {
     Display *display;
-
-    size_t max_window_count;
-    size_t used_window_count;
-    _CplatWindow_X11 windows[];
 } _CplatContext_X11;
 
 CPLATDEF CplatContext  *_cplat_context_create_x11(const CplatContextOptions *_Nullable opt);

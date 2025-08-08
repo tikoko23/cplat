@@ -1,4 +1,5 @@
 #include <stdarg.h>
+#include <stdint.h>
 
 #include "ctl/format.h"
 
@@ -39,6 +40,10 @@ CPLATDEF void _cplat_set_error_str(CplatContext *_Nullable context, CplatStatus 
         .status = status,
         .message = tstrNewFromC(text),
     });
+}
+
+CPLATDEF uint64_t _cplat_align(uint64_t n, uint64_t k) {
+    return (n + k - 1) / k * k;
 }
 
 CPLATDEF const CplatError *cplat_get_global_error(void) {

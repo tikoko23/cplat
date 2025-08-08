@@ -23,8 +23,6 @@ static bool init_x11(CplatContext *context, const CplatContextOptions *opt) {
         return false;
     }
 
-    X->max_window_count = CPLAT_GET_DEFAULT(opt->shared.max_window_count, CPLAT_DEFAULT_WINDOW_COUNT);
-
     return true;
 }
 
@@ -35,10 +33,8 @@ CPLATDEF CplatContext *_cplat_context_create_x11(const CplatContextOptions *_Nul
         opt = &default_opt;
     }
 
-    size_t context_base_size = sizeof (CplatContext);
-    size_t context_padded_size = (context_base_size + CPLAT_STRUCT_ALGINMENT - 1) / CPLAT_STRUCT_ALGINMENT * CPLAT_STRUCT_ALGINMENT;
-    size_t extra_elems = sizeof (_CplatWindow_X11) * CPLAT_GET_DEFAULT(opt->shared.max_window_count, CPLAT_DEFAULT_WINDOW_COUNT);
-    size_t alloc_size = context_padded_size + sizeof (_CplatContext_X11) + extra_elems;
+    size_t context_padded_size = _cplat_align(sizeof (CplatContext), CPLAT_STRUCT_ALGINMENT);
+    size_t alloc_size = context_padded_size + sizeof (_CplatContext_X11);
 
     void *mem = malloc(alloc_size);
     if (!mem) {

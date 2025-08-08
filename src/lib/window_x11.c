@@ -1,16 +1,12 @@
-#include <X11/Xlib.h>
 #if CPLAT_WINDOW_SYSTEM & CPLAT_WINDOW_SYSTEM_X11
+
+#include <stdlib.h>
 
 #include "cplat.h"
 #include "cplat_private.h"
 
 CPLATDEF CplatWindow *_cplat_window_create_x11(CplatContext *ctx, const CplatWindowOptions *opt) {
     _CplatContext_X11 *X = ctx->generic_data;
-
-    if (X->used_window_count >= X->max_window_count - 1) {
-        _cplat_fmt_error(ctx, CPLAT_STATUS_LIMIT, 0, "Exceeded maximum window count of $[c|%zu]", X->max_window_count);
-        return NULL;
-    }
 
     if (opt->monitor >= ScreenCount(X->display)) {
         _cplat_fmt_error(ctx, CPLAT_STATUS_INVALID_MONITOR, 0, "Monitor '$[u64]' is not valid", opt->monitor);
@@ -36,27 +32,33 @@ CPLATDEF CplatWindow *_cplat_window_create_x11(CplatContext *ctx, const CplatWin
         XWhitePixelOfScreen(screen)
     );
 
-    _CplatWindow_X11 *this = &X->windows[X->used_window_count++];
+    size_t padded_base_window = _cplat_align(sizeof (CplatWindow), CPLAT_STRUCT_ALGINMENT);
+    size_t alloc_size = padded_base_window + sizeof (_CplatWindow_X11);
+    void *mem = malloc(alloc_size);
 
-    *this = (_CplatWindow_X11) {
+    CplatWindow *cw = mem;
+    _CplatWindow_X11 *xw = mem + padded_base_window;
+
+    *cw = (CplatWindow) {
+        .title = tstrNewFromView(opt->title),
+        .position = position,
+        .size = opt->size,
+        .parent = opt->parent,
+        .monitor = opt->monitor,
+        .context = ctx,
+        .generic_data = xw,
+    };
+
+    *xw = (_CplatWindow_X11) {
         .x_screen = screen,
         .x_window = window,
-        .cplat = {
-            .title = tstrNewFromView(opt->title),
-            .position = position,
-            .size = opt->size,
-            .parent = opt->parent,
-            .monitor = opt->monitor,
-            .context = ctx,
-            .generic_data = this,
-        },
     };
 
     XMapWindow(X->display, window);
-    XStoreName(X->display, window, this->cplat.title.data);
-    _cplat_window_set_position_x11(&this->cplat, this->cplat.position);
+    XStoreName(X->display, window, cw->title.data);
+    _cplat_window_set_position_x11(cw, cw->position);
 
-    return &this->cplat;
+    return cw;
 }
 
 CPLATDEF void _cplat_window_destroy_x11(CplatWindow *window) {
@@ -64,8 +66,7 @@ CPLATDEF void _cplat_window_destroy_x11(CplatWindow *window) {
     _CplatContext_X11 *X = window->context->generic_data;
 
     XDestroyWindow(X->display, xw->x_window);
-
-    size_t index = xw - X->windows;
+    free(window);
 }
 
 CPLATDEF void *_cplat_window_get_native_handle_x11(const CplatWindow *window) {
