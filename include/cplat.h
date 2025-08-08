@@ -26,6 +26,8 @@
 CPLAT_DEFINE_OPAQUE_TYPE(CplatContext);
 CPLAT_DEFINE_OPAQUE_TYPE(CplatWindow);
 
+#define CPLAT_MONITOR_INVALID ((CplatMonitor)-1)
+
 typedef uint64_t CplatMonitor;
 
 typedef enum {
@@ -93,9 +95,10 @@ CPLATDEF const CplatError *cplat_context_get_error(const CplatContext *ctx);
 
 CPLATDEF CplatMonitor   cplat_monitor_default(const CplatContext *ctx);
 CPLATDEF size_t         cplat_monitor_count(const CplatContext *ctx);
-CPLATDEF CplatMonitor   cplat_monitor_get_nth(const CplatContext *ctx);
+CPLATDEF CplatMonitor   cplat_monitor_get_nth(const CplatContext *ctx, size_t n);
 CPLATDEF CplatVector2   cplat_monitor_size(const CplatContext *ctx, CplatMonitor monitor);
 CPLATDEF unsigned int   cplat_monitor_refresh_rate(const CplatContext *ctx, CplatMonitor monitor);
+CPLATDEF void          *cplat_monitor_get_native_handle(const CplatContext *ctx, CplatMonitor monitor);
 
 CPLATDEF CplatWindow   *cplat_window_create(CplatContext *ctx, const CplatWindowOptions *opt);
 CPLATDEF void           cplat_window_destroy(CplatWindow *_Nullable window);

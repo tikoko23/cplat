@@ -34,15 +34,15 @@ CPLATDEF CplatVector2 cplat_window_get_size(const CplatWindow *window) {
 }
 
 CPLATDEF void cplat_window_set_monitor(CplatWindow *window, CplatMonitor monitor) {
-    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_size, window, monitor);
+    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_monitor, window, monitor);
 }
 
 CPLATDEF void cplat_window_set_title(CplatWindow *window, TStringView title) {
-    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_size, window, title);
+    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_title, window, title);
 }
 
 CPLATDEF void cplat_window_set_position(CplatWindow *window, CplatVector2 position) {
-    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_size, window, position);
+    CPLAT_BACKEND_PICKER_VOID(window->context, _cplat_window_set_position, window, position);
 }
 
 CPLATDEF void cplat_window_set_size(CplatWindow *window, CplatVector2 size) {

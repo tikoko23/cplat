@@ -1,3 +1,4 @@
+#include <X11/Xlib.h>
 #if CPLAT_WINDOW_SYSTEM & CPLAT_WINDOW_SYSTEM_X11
 
 #include "cplat.h"
@@ -53,7 +54,7 @@ CPLATDEF CplatWindow *_cplat_window_create_x11(CplatContext *ctx, const CplatWin
 
     XMapWindow(X->display, window);
     XStoreName(X->display, window, this->cplat.title.data);
-    XFlush(X->display);
+    _cplat_window_set_position_x11(&this->cplat, this->cplat.position);
 
     return &this->cplat;
 }
@@ -72,9 +73,33 @@ CPLATDEF void *_cplat_window_get_native_handle_x11(const CplatWindow *window) {
     return &xw->x_window;
 }
 
-CPLATDEF void           _cplat_window_set_monitor_x11(CplatWindow *window, CplatMonitor monitor);
-CPLATDEF void           _cplat_window_set_title_x11(CplatWindow *window, TStringView title) {}
-CPLATDEF void           _cplat_window_set_position_x11(CplatWindow *window, CplatVector2 position);
-CPLATDEF void           _cplat_window_set_size_x11(CplatWindow *window, CplatVector2 size);
+CPLATDEF void _cplat_window_set_monitor_x11(CplatWindow *window, CplatMonitor monitor) {
+    return;
+}
+
+CPLATDEF void _cplat_window_set_title_x11(CplatWindow *window, TStringView title) {
+    _CplatWindow_X11 *xw = window->generic_data;
+    _CplatContext_X11 *X = window->context->generic_data;
+
+    TString str = tstrNewFromView(title);
+    XStoreName(X->display, xw->x_window, str.data);
+    tstrFree(&str);
+}
+
+CPLATDEF void _cplat_window_set_position_x11(CplatWindow *window, CplatVector2 position) {
+    _CplatWindow_X11 *xw = window->generic_data;
+    _CplatContext_X11 *X = window->context->generic_data;
+
+    XMoveWindow(X->display, xw->x_window, position.x, position.y);
+    XFlush(X->display);
+}
+
+CPLATDEF void _cplat_window_set_size_x11(CplatWindow *window, CplatVector2 size) {
+    _CplatWindow_X11 *xw = window->generic_data;
+    _CplatContext_X11 *X = window->context->generic_data;
+
+    XMoveResizeWindow(X->display, xw->x_window, window->position.x, window->position.y, size.x, size.y);
+    XFlush(X->display);
+}
 
 #endif

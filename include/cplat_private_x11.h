@@ -25,6 +25,11 @@ CPLATDEF void           _cplat_context_destroy_x11(CplatContext *_Nullable conte
 CPLATDEF void          *_cplat_context_get_native_handle_x11(const CplatContext *context);
 
 CPLATDEF CplatMonitor   _cplat_monitor_default_x11(const CplatContext *ctx);
+CPLATDEF size_t         _cplat_monitor_count_x11(const CplatContext *ctx);
+CPLATDEF CplatMonitor   _cplat_monitor_get_nth_x11(const CplatContext *ctx, size_t n);
+CPLATDEF CplatVector2   _cplat_monitor_size_x11(const CplatContext *ctx, CplatMonitor monitor);
+CPLATDEF unsigned int   _cplat_monitor_refresh_rate_x11(const CplatContext *ctx, CplatMonitor monitor);
+CPLATDEF void          *_cplat_monitor_get_native_handle_x11(const CplatContext *ctx, CplatMonitor monitor);
 
 CPLATDEF CplatWindow   *_cplat_window_create_x11(CplatContext *ctx, const CplatWindowOptions *opt);
 CPLATDEF void           _cplat_window_destroy_x11(CplatWindow *window);

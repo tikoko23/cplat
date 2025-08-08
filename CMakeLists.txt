@@ -30,6 +30,7 @@ set(CPLAT_LIBS "")
 if (CPLAT_HAS_X11)
     set(CPLAT_WINDOW_SYSTEM "${CPLAT_WINDOW_SYSTEM} | CPLAT_WINDOW_SYSTEM_X11")
     list(APPEND CPLAT_LIBS "X11")
+    list(APPEND CPLAT_LIBS "Xrandr")
 endif ()
 
 link_libraries(${CPLAT_LIBS})
