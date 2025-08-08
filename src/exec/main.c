@@ -1,3 +1,5 @@
+#if CPLAT_WINDOW_SYSTEM & CPLAT_WINDOW_SYSTEM_X11
+
 #include <math.h>
 #include <stdint.h>
 #include <time.h>
@@ -58,3 +60,13 @@ int main(void) {
     cplat_context_destroy(ctx);
     return 0;
 }
+
+#else
+
+#include <stdio.h>
+
+int main() {
+    fprintf(stderr, "Only an X11 example is available as of now\n");
+    return 1;
+}
+#endif
